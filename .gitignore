@@ -1,0 +1,8 @@
+# Ignorar bases de dados CSV extremamente pesadas do Olist
+*.csv
+
+# Ignorar caches e arquivos temporários do Python/Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.vscode/
+.DS_Store
