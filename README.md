@@ -12,7 +12,7 @@ O projeto demonstra e compara duas abordagens completas de tratamento e modelage
 
 Para manter o repositório organizado e profissional, dividimos o projeto em diretórios especializados:
 
-*   📂 **`python-analysis/`**: Contém o Jupyter Notebook [OLIST.ipynb](./python-analysis/OLIST.ipynb) com o fluxo completo de importação, limpeza, análise exploratória (Seaborn), tratamento de desbalanceamento e Machine Learning (Gradient Boosting).
+*   📂 **`python-analysis/`**: Contém o Jupyter Notebook [OLIST.ipynb](./python-analysis/OLIST.ipynb) com o fluxo completo de importação, limpeza, análise exploratória (Seaborn), Teste A/B de Machine Learning e modelagem preditiva avançada (Gradient Boosting vs LightGBM).
 *   📂 **`sql-analysis/`**: Contém o script SQL [olist_queries_portfolio.sql](./sql-analysis/olist_queries_portfolio.sql) contendo as queries de alto nível escritas em dialeto T-SQL para Microsoft SQL Server.
 
 ---
@@ -28,6 +28,16 @@ Ao realizar múltiplos merges sequenciais no Pandas ou `INNER JOINs` diretos em 
 *   **Margem de Erro por Duplicação:** **`R$ 682.055,95`** (quase R$ 700 mil inflados artificialmente!).
 
 Tanto a versão em **SQL** quanto a em **Python** foram ajustadas para calcular indicadores financeiros de forma isolada e segura nas tabelas fatos corretas, blindando o projeto contra inflações de faturamento.
+
+---
+
+## 🤖 Evolução do Modelo Preditivo (Machine Learning)
+
+A análise em Python conta com uma versão otimizada da pipeline preditiva de atrasos logísticos:
+* **Teste A/B de Modelos:** Comparação direta entre o baseline (`GradientBoostingClassifier`) e o mais robusto `LightGBMClassifier`.
+* **Desbalanceamento e Ajuste de Threshold:** Aplicação de `scale_pos_weight` e calibragem do limite de decisão para maximizar a detecção de pedidos com risco real de atraso.
+* **Novas Features de Negócio:** Inclusão do preço do produto, valor do frete, estado do cliente e categoria.
+* **Resultados e Performance:** Melhoria de **~4.47% na métrica ROC-AUC** em relação ao modelo baseline e um balanço superior de Precision/Recall, criando uma solução aplicável à operação logística real.
 
 ---
 
@@ -96,7 +106,7 @@ Abaixo constam as tabelas com os resultados reais das consultas extraídas diret
 ## 🛠️ Tecnologias Utilizadas
 *   **Banco de Dados:** Microsoft SQL Server (T-SQL)
 *   **Linguagem de Programação:** Python (Jupyter Notebook)
-*   **Bibliotecas Python:** Pandas, Numpy, Matplotlib, Seaborn, Scikit-Learn (Modelagem e Algoritmos de Machine Learning).
+*   **Bibliotecas Python:** Pandas, Numpy, Matplotlib, Seaborn, Scikit-Learn e LightGBM (Modelagem e Algoritmos de Machine Learning).
 
 ---
 
